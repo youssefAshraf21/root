@@ -10,13 +10,13 @@ type teamCardProps = {
 export default function TeamCard({name, image , role}: teamCardProps) {
   return (
     <>
-      <div className="mx-auto w-full max-w-sm rounded-3xl border border-white/10 bg-[#161616] px-6 py-10 text-center">
+      <div className="group mx-auto w-full max-w-sm rounded-3xl border border-white/10 bg-[#161616] px-6 py-10 text-center hover:border-orange-500 transition-all duration-300">
       {/* Avatar */}
       <div className="relative mx-auto mb-6 h-28 w-28">
         <img
           src={image}
           alt=""
-          className="h-full w-full rounded-full object-cover ring-4 ring-[#2a2a2a]"
+          className="h-full w-full rounded-full object-cover ring-4 ring-[#2a2a2a] transition duration-300 group-hover:ring-[#ED5D0E]"
         />
         <span className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-full bg-[#ED5D0E] text-white ring-4 ring-[#161616]">
           <LuCheck size={14} />
