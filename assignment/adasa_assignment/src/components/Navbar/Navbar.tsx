@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import { IoSearchOutline } from "react-icons/io5";
 
 
@@ -6,20 +6,22 @@ import { IoSearchOutline } from "react-icons/io5";
 
     return (
     <>
-        <header dir="rtl" className="w-full bg-[#161616] px-2 py-2 sm:px-8 sm:py-4">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-1 sm:gap-4">
+            <header dir="rtl" className="fixed top-0 right-0 z-50 w-full bg-[#161616] px-2 py-2 sm:px-8 sm:py-4">
+            <nav className="mx-auto flex max-w-6xl items-center justify-between gap-1 sm:gap-4">
             {/* Logo */}
-            <div className="flex items-center gap-1 sm:gap-3">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#ED5D0E] sm:h-11 sm:w-11">
-                <span className="text-[10px] text-[#ED5D0E] sm:text-lg">◉</span>
-            </div>
-            <div className="leading-tight">
-                <h1 className="text-xs font-bold text-white sm:text-xl">عدسة</h1>
-                <p className="text-[7px] text-[#ED5D0E] sm:text-xs">
-                عالم التصوير الفوتوغرافي
-                </p>
-            </div>
-            </div>
+            <Link to={"/home"}>
+                <div className="flex items-center gap-1 sm:gap-3">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#ED5D0E] sm:h-11 sm:w-11">
+                    <span className="text-[10px] text-[#ED5D0E] sm:text-lg">◉</span>
+                </div>
+                <div className="leading-tight">
+                    <h1 className="text-xs font-bold text-white sm:text-xl">عدسة</h1>
+                    <p className="text-[7px] text-[#ED5D0E] sm:text-xs">
+                    عالم التصوير الفوتوغرافي
+                    </p>
+                </div>
+                </div>
+            </Link>
 
             {/* Links */}
             <ul className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/5 p-0.5 sm:gap-1 sm:p-1.5">

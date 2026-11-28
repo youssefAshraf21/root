@@ -8,7 +8,7 @@ export default function Layout() {
     <div dir="rtl" className="min-h-screen flex flex-col bg-[#0a0a0a] text-white">
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 py-20">
         <Outlet />
       </main>
 

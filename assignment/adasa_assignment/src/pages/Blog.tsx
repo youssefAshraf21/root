@@ -5,12 +5,17 @@ import Blogcard from "../components/Blogcard/Blogcard";
 import CategoryPadge from "../components/Categorypadge/Categorypadge";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
+import { PiSquaresFourBold } from "react-icons/pi";
+import { IoIosMenu } from "react-icons/io";
+import Card from "../components/Card/Card";
 
 
 export default function Blog() {
 
    const [searchParam , setSearchParam] = useSearchParams();
    const [search , setSearch] = useState("")
+   const [activeDisplay, setActiveDisplay] = useState("grid")
+   const [view, setView] = useState<"grid" | "block">("grid")
 
   const active = searchParam.get("category") ?? "جميع المقالات";
 
@@ -81,12 +86,45 @@ export default function Blog() {
       </div>
 
   <div className="container mx-auto px-4 mt-10 mb-10">
+    <div className="flex justify-between items-center mb-10">
+        <p className="mb-5 text-gray-400 ">عرض <span className="font-bold text-white">{data.posts.length}</span> مقالات</p>
+        <div>
+          <div className="flex gap-2 bg-[#161616] px-2 py-3 rounded-2xl ">
+            <button 
+            onClick={() => {
+              setActiveDisplay("grid")
+              setView("grid")
+            }}
+            className={`${activeDisplay === "grid" ? "bg-orange-500 p-1 rounded-lg" : " text-neutral-400"}`}
+            >
+                <PiSquaresFourBold size={25}/>
+            </button>
+            <button 
+            onClick={()=> {
+              setActiveDisplay("block")
+              setView("block")
+            }}
+            className={`${activeDisplay == "block" ? "bg-orange-500 text-white p-1 rounded-lg" : "text-neutral-400"}`}>
+              <IoIosMenu  size={25}/>
+            </button>
+          </div>
+        </div>
+    </div>
+  {view === "grid" ? (
   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {getResult.map((post) => (
       <Blogcard key={post.id} {...post} />
     ))}
   </div>
+) : (
+  <div className="flex w-full flex-col gap-6">
+    {getResult.map((post) => (
+      <Card key={post.id} {...post} />
+    ))}
+  </div>
+)}
 </div>
+
     </>
   )
 }
