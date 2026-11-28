@@ -5,6 +5,7 @@ import { Gi3dStairs } from "react-icons/gi";
 import { LuLightbulb, LuShieldCheck, LuUsers } from "react-icons/lu";
 import { data } from '../data/data';
 import TeamCard from "../components/TeamCard/TeamCard";
+import Question from "../components/Question/Question";
 
 
 const valueOfRate = [
@@ -76,6 +77,7 @@ export default function About() {
             </div>
       </section>
 
+        <Question />
     </>
   )
 }
