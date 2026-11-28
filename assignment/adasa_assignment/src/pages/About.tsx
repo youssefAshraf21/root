@@ -3,6 +3,8 @@ import Padge from "../components/Padge/Padge";
 import Ratecard from "../components/Ratecard/Ratecard";
 import { Gi3dStairs } from "react-icons/gi";
 import { LuLightbulb, LuShieldCheck, LuUsers } from "react-icons/lu";
+import { data } from '../data/data';
+import TeamCard from "../components/TeamCard/TeamCard";
 
 
 const valueOfRate = [
@@ -60,8 +62,17 @@ export default function About() {
               <h2 className="font-bold text-4xl">تعرف على كتابنا</h2>
               <p className="text-gray-400 text-lg">فريقنا من المصورين والكتاب ذوي الخبرة شغوفون بمشاركة معرفتهم مع المجتمع.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-
+            <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 mt-10">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {data.posts.map((post) => (
+                  <TeamCard
+                    key={post.id}
+                    name={post.author.name}
+                    image={post.author.avatar}
+                    role={post.author.role}
+                  />
+                ))}
+              </div>
             </div>
       </section>
 

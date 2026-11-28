@@ -22,6 +22,8 @@ export type Post = {
   tags: string[];
 };
 
+
+
 export type Category = {
   name: string;
   count?: number;
