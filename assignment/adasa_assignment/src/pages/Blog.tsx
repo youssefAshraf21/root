@@ -3,9 +3,33 @@ import { data } from '../data/data';
 import { LuSearch } from "react-icons/lu";
 import Blogcard from "../components/Blogcard/Blogcard";
 import CategoryPadge from "../components/Categorypadge/Categorypadge";
+import { useState } from "react";
+import { useSearchParams } from "react-router";
 
 
 export default function Blog() {
+
+   const [searchParam , setSearchParam] = useSearchParams();
+   const [search , setSearch] = useState("")
+
+  const active = searchParam.get("category") ?? "جميع المقالات";
+
+   const handleCategory = (name : string) => {
+    if(name === "جميع المقالات"){
+      setSearchParam({})
+    } else {
+      setSearchParam({category: name})
+    }
+   }
+
+      const filterPosts =
+      active === "جميع المقالات"
+        ? data.posts
+        : data.posts.filter((post) => post.category === active);
+
+    const getResult = filterPosts.filter((post) =>
+      post.title.toLowerCase().includes(search.toLowerCase())
+    );
 
   return (
     <>
@@ -30,6 +54,8 @@ export default function Blog() {
             />
             <input
               type="text"
+              value={search}
+              onChange={(e)=> setSearch(e.target.value)}
               placeholder="ابحث في المقالات..."
               className="h-12 w-full rounded-xl border border-white/10 bg-[#161616] pr-11 pl-4 text-sm text-white placeholder:text-neutral-500 focus:border-[#ED5D0E]/60 focus:outline-none"
             />
@@ -39,11 +65,15 @@ export default function Blog() {
           <div className="flex flex-wrap gap-1">
             <CategoryPadge
               name="جميع المقالات"
+              active = {active === "جميع المقالات"}
+              onClick={() => handleCategory("جميع المقالات")}
             />
             {data.categories.map((cat) => (
               <CategoryPadge
                 key={cat.name}
                 name={cat.name}
+                active={active === cat.name}
+                onClick={() => handleCategory(cat.name)}
               />
             ))}
           </div>
@@ -52,7 +82,7 @@ export default function Blog() {
 
   <div className="container mx-auto px-4 mt-10 mb-10">
   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {data.posts.map((post) => (
+    {getResult.map((post) => (
       <Blogcard key={post.id} {...post} />
     ))}
   </div>

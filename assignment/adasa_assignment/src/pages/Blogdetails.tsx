@@ -20,7 +20,7 @@ import Maylikecard from "../components/Maylikecard/Maylikecard";
 export default function Blogdetails() {
   const {blogId} = useParams();
   const post = data.posts.find((p)=> p.id === Number(blogId));
-  const mayLike = data.posts.filter((p) => p.category && p.id !== post?.id).splice(0,3)
+  const mayLike = data.posts.filter((p) => p.category ===  post?.category && p.id !== post?.id).slice(0, 3)
 
 
   const content : string[] = post?.content.split("\n\n") || []  //i do this to split the content in part then deal with it with index  

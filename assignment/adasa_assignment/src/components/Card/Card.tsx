@@ -4,8 +4,8 @@ import type { Post } from "../../data/data";
 export default function Card(props: Post) {
   return (
     <>
-    <Link to={`/blogdetails/${props.id}`}>
-    <article className="overflow-hidden rounded-3xl border border-white/10 bg-[#161616]">
+    <Link to={`/blogdetails/${props.id}`} className="group transition-all duration-300 hover:scale-105">
+    <article className="overflow-hidden rounded-3xl border-2 border-white/10 bg-[#161616] transition-all duration-300 group-hover:border-orange-700 ">
       {/* Image */}
       <div className="relative h-60">
         <img
@@ -34,7 +34,7 @@ export default function Card(props: Post) {
         </div>
 
         {/* Title */}
-        <h3 className="mb-3 text-xl font-bold text-white">
+        <h3 className="mb-3 text-xl font-bold text-white transition-colors duration-300 group-hover:text-[#ED5D0E]">
           {props.title}
         </h3>
 
