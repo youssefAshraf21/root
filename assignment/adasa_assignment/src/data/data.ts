@@ -1,6 +1,11 @@
 import type { IconType } from "react-icons";
-import { LuSun, LuUser, LuMountain, LuAperture, LuCamera } from "react-icons/lu";
-
+import {
+  LuSun,
+  LuUser,
+  LuMountain,
+  LuAperture,
+  LuCamera
+} from "react-icons/lu";
 
 export type Post = {
   id: number;

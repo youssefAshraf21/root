@@ -127,7 +127,7 @@ export default function Home() {
             </Link>
           </div>
           <Link to={"/blog"}>
-          <div className="flex gap-6">
+          <div className=" gap-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
             {data.posts.slice(3, 6).map((post) => (
               <Blogcard key={post.id} {...post} />
             ))}
